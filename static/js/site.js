@@ -30,11 +30,11 @@ $(document).ready(function(){
         var imageurl = $(this).data("imageurl");
         var title = $(this).data("title");
 
-        //alert("modaltitle = " + modaltitle);
+        //alert("awadhi = " + awadhi + "\nenglish = " + english);
         // change "card-header" text of modal to "title"
         $("#title").text(title);
-        $("#awadhi").html("<u>Hindi:</u> " + awadhi);
-        $("#english").html("<u>English:</u> " + english);
+        $("#awadhi").text(awadhi);
+        $("#english").text(english);
         $("#image").attr("src", imageurl);
         
     });
