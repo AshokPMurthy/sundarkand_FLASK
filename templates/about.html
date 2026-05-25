@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+{% block title %} - Sundarkand by Tulsidas{% endblock %}
+
+{% block content %}      
+  <h4 style="margin-top: 10%; text-align: center; color: lightgray; font-weight: bold;">This site provides information about the Sundarkand, a sacred text composed by Tulsidas.</h4>
+
+      {% for chapter in chapters %}
+        <hr />
+        <div class="py-2">
+          
+          <img src="{{ chapter.Image }}" alt="{{ chapter.Name }}" class="mx-auto d-block img-fluid"
+              style="height:200px; padding:15px;">
+
+          <div class="text-center">
+            <h5 class="py-1 font-weight-bold" style="color: greenyellow; height: 24px;">{{ chapter.Name }}</h5>
+          </div>  <!-- class="text-center" -->
+
+        </div>  <!-- class="py-2" -->
+      {% endfor %}
+
+{% endblock %}

@@ -16,7 +16,7 @@ db = SQLAlchemy(app)
 class Chapter(db.Model):
     Id = db.Column(db.Integer, primary_key=True)
     Name = db.Column(db.String(200), nullable=False)
-    
+    Image = db.Column(db.String(200), nullable=False)
 
     # below gives a string representation of "Chapter" object
     def __repr__(self):
@@ -53,11 +53,13 @@ class Translation(db.Model):
         return f'<Translation {self.Id} : {self.Title} >'
     
 
-@app.route('/translations')
-def translations():
-    title = "Translations"
+# index page, we will display all the chapters and their translations
+@app.route('/')
+def index():
+    title = "Home"
+    chapters = Chapter.query.all()
     translations = Translation.query.all()
-    return render_template("translations.html", translations=translations, title=title)
+    return render_template("index.html", chapters=chapters, translations=translations, title=title)
 
 
 # Display all Translations for a specific Chapter by "Id" in "TranslationsByChapter.html"
@@ -69,8 +71,10 @@ def TranslationsByChapter(ChapterId):
     return render_template('TranslationsByChapter.html', chapter=chapter, translations=translations, title=title)
 
 
+
 @app.route('/about')
 def about():
     title = "About"
-    return render_template("about.html", title=title)
+    chapters = Chapter.query.all()
+    return render_template("about.html", title=title, chapters=chapters)
 

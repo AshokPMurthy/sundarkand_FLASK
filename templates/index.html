@@ -1,0 +1,112 @@
+{% extends 'base.html' %}
+{% block title %}{{title}} - Sundarkand by Tulsidas{% endblock %}
+
+{% block content %}
+<section id="top-sale">
+
+  <div class="container">
+      <br /><br /><br />
+      <h3 style="text-align: center; color: lightgray">Sundarkand by Tulsidas</h3>
+      
+      <!-- For each chapter -->
+      {% for chapter in chapters %}
+        <hr />
+        <h5 style="text-align: center; color:green; font-weight: bold;">{{ chapter.Name }}</h5>
+
+        <!-- Create an Owl Carousel of all the translations in that chapter-->
+        <div class="owl-carousel owl-theme">
+                
+          {% for translation in translations %}
+            <div class="item py-2">
+
+                <div class="product">
+                  <a href="/{{ translation.Id }}" alt="{{ translation.Name }}" title="Click for Details" class="open-exampleModaDialog"
+                    data-toggle="modal" data-target="#exampleModal"
+                    data-id="{{ translation.Id}}"
+                    data-title="{{ translation.Name }}"
+                    data-awadhi="{{ translation.Awadhi }}"
+                    data-english="{{ translation.English }}"
+                    data-imageurl="{{ translation.ImageUrl }}"
+                  >
+                    <img src="{{ translation.ImageUrl }}" alt="{{ translation.Name }}" class="mx-auto d-block img-fluid"
+                            style="height:190px;width:240px; padding:15px;">
+                  </a>
+                    <div class="text-center">
+                        <h5 class="py-1 font-weight-bold" style="color:grey">{{ translation.Name }}</h5>
+                    </div>  <!-- class="text-center" -->
+                </div>  <!-- class="product" -->
+            </div> <!-- class="item py-2" -->
+          {% endfor %} <!--  temple in templesState  -->
+
+        </div> <!-- class="owl-carousel owl-theme" -->
+
+        <hr />
+        <br />
+      {% endfor %} <!--  translation in translations -->
+      
+  </div> <!-- class="container py-5" -->
+
+</section> <!-- id="top-sale" -->
+
+<!-- Modal (filled in by "site.js") -->
+<div class="modal fade" id="exampleModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="exampleModalLabel">Translation Details</h5>
+        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body">
+        <!-- <label name="templeId" id="templeId"></label> -->
+
+          <div class="card mt-3 mx-auto" style="max-width: 750px;">
+      
+              <div class="row g-0">
+      
+                  <div class="col-md-12">
+                      <div class="card-header text-white bg-info text-center">
+                          <p class="card-text">Translation Details</p>
+                      </div> <!-- end class="card-header text-white bg-info" -->
+                  </div> <!-- end class="col-md-12" -->
+      
+                  <div class="col-md-12">
+                      <div class="card-body color-lightblue-bg">
+                        <img id="image" name="image" src="" class="mx-auto d-block img-fluid"
+                          style="height:300px; padding:15px; border-radius: 25px;">
+                        <table>
+                          <tr>
+                            <td><label><b>Title</b></label></td>
+                            <td style="text-align: left;"><label id="title" name="title"></label></td>
+                          </tr>
+                          <tr>
+                            <td><label><b>Awadhi</b></label></td>
+                            <td style="text-align: left;"><label id="awadhi" name="awadhi"></label></td>
+                          </tr>
+                          <tr>
+                            <td style="vertical-align: text-top;"><label><b>English</b></label></td>
+                            <td style="text-align: left;"><label id="english" name="english"></label></td>
+                          </tr>
+                          
+                        </table>
+                        
+                      </div> <!-- end class="card-body" -->
+                  </div> <!-- end class="col-md-12" -->
+      
+                  <div class="col-md-12">
+                  </div> <!-- end class="col-md-12" -->
+      
+              </div> <!-- end class="row g-0" -->
+      
+          </div>  <!-- end class="card mt-3 mx-auto" style="max-width: 540px;" -->
+      
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+{% endblock %}
