@@ -17,26 +17,28 @@
         <div class="owl-carousel owl-theme">
                 
           {% for translation in translations %}
-            <div class="item py-2">
+            {% if translation.ChapterId == chapter.Id %}
+              <div class="item py-2">
 
-                <div class="product">
-                  <a href="/{{ translation.Id }}" alt="{{ translation.Name }}" title="Click for Details" class="open-exampleModaDialog"
-                    data-toggle="modal" data-target="#exampleModal"
-                    data-id="{{ translation.Id}}"
-                    data-title="{{ translation.Name }}"
-                    data-awadhi="{{ translation.Awadhi }}"
-                    data-english="{{ translation.English }}"
-                    data-imageurl="{{ translation.ImageUrl }}"
-                  >
-                    <img src="{{ translation.ImageUrl }}" alt="{{ translation.Name }}" class="mx-auto d-block img-fluid"
-                            style="height:190px;width:240px; padding:15px;">
-                  </a>
-                    <div class="text-center">
-                        <h5 class="py-1 font-weight-bold" style="color:grey">{{ translation.Name }}</h5>
-                    </div>  <!-- class="text-center" -->
-                </div>  <!-- class="product" -->
-            </div> <!-- class="item py-2" -->
-          {% endfor %} <!--  temple in templesState  -->
+                  <div class="product">
+                    <a href="/{{ translation.Id }}" alt="{{ translation.Name }}" title="Click for Details" class="open-exampleModaDialog"
+                      data-toggle="modal" data-target="#exampleModal"
+                      data-id="{{ translation.Id}}"
+                      data-title="{{ translation.Title }}"
+                      data-awadhi="{{ translation.Awadhi }}"
+                      data-english="{{ translation.English }}"
+                      data-imageurl="{{ translation.ImageUrl }}"
+                    >
+                      <img src="{{ translation.ImageUrl }}" alt="{{ translation.Name }}" class="mx-auto d-block img-fluid"
+                              style="height:190px;width:240px; padding:15px;">
+                    </a>
+                      <div class="text-center">
+                          <h5 class="py-1 font-weight-bold" style="color:grey">{{ translation.Name }}</h5>
+                      </div>  <!-- class="text-center" -->
+                  </div>  <!-- class="product" -->
+              </div> <!-- class="item py-2" -->
+            {% endif %} <!-- if translation.ChapterId == chapter.Id -->
+          {% endfor %} <!--  for translation in translations  -->
 
         </div> <!-- class="owl-carousel owl-theme" -->
 
