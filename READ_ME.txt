@@ -23,8 +23,17 @@ How To Use Owl Carousel with Bootstrap 5 in 2023 | @swapnilcodes
 
     export FLASK_APP=app.py
 
+    Run flask using command line:
+    ------------------------------
     flask run --debug
-        http://127.0.0.1:5000   => should get Hello World
+        Display your website: http://127.0.0.1:5000 
+
+
+    Run flask using GUNICORN on command line:
+    ----------------=========-----------------
+    gunicorn --bind 127.0.0.1:5000 app:app
+        Display your website: http://127.0.0.1:5000
+
 
     # Seed the database in the Bash Shell
     flask shell

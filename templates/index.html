@@ -21,7 +21,7 @@
               <div class="item py-2">
 
                   <div class="product">
-                    <a href="/{{ translation.Id }}" alt="{{ translation.Name }}" title="Click for Details" class="open-exampleModaDialog"
+                    <a href="/{{ translation.Id }}" alt="{{ translation.Title }}" title="Click for Details" class="open-exampleModaDialog"
                       data-toggle="modal" data-target="#exampleModal"
                       data-id="{{ translation.Id}}"
                       data-title="{{ translation.Title }}"
@@ -29,11 +29,11 @@
                       data-english="{{ translation.English }}"
                       data-imageurl="{{ translation.ImageUrl }}"
                     >
-                      <img src="{{ translation.ImageUrl }}" alt="{{ translation.Name }}" class="mx-auto d-block img-fluid"
+                      <img src="{{ translation.ImageUrl }}" alt="{{ translation.Title }}" class="mx-auto d-block img-fluid"
                               style="height:190px;width:240px; padding:15px;">
                     </a>
                       <div class="text-center">
-                          <h5 class="py-1 font-weight-bold" style="color:grey">{{ translation.Name }}</h5>
+                          <h6 class="py-1" style="color:greenyellow">{{ translation.Title }}</h6>
                       </div>  <!-- class="text-center" -->
                   </div>  <!-- class="product" -->
               </div> <!-- class="item py-2" -->
