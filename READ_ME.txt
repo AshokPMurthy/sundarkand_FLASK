@@ -56,13 +56,20 @@ Open your terminal in Linux Mint and follow these streamlined commands:
           a Linux App Service plan, packages your code, 
           installs your dependencies from requirements.txt, and deploys your app
 
-Step 3: Configure your Azure Startup command
-    1. Go to the Azure Portal.
-    2. Navigate to your newly created App Service.
-    3. In the left menu, go to Settings > Configuration.
-    4. Select the General settings tab.
-    5. In the Startup Command field, enter:
-    6. gunicorn --bind=0.0.0.0:8000 wsgi:app
-         (Adjust wsgi:app to match your actual module file and Flask application instance).
-       Click Save and Restart your App Service. 
+    3. You should see these results: (after about 2 minutes)
+    {
+    "URL": "http://sundarkandflask.azurewebsites.net",
+    "appserviceplan": "apm_the_dba_asp_4668",
+    "location": "canadacentral",
+    "name": "sundarkandflask",
+    "os": "Linux",
+    "resourcegroup": "appsvc_linux_westcentralus",
+    "runtime_version": "PYTHON|3.14",
+    "runtime_version_detected": "-",
+    "sku": "BASIC",
+    "src_path": "//home//apmurthy//Documents//VSCode//FlaskApps//sundarkand_flask"
+    }
+ 
+    4. Start your Azure Web Site at:
+        http://sundarkandflask.azurewebsites.net
 
